@@ -1,15 +1,22 @@
-export default function FormEditor( { setName } : { setName: (name : string) => void  }  ){
+
+import FormHeader from "./FormComponents/FormHeader";
+import type { EditorProps } from "../types/EditorProps";
+import FormAboutMe from "./FormComponents/FormAboutMe";
+import FormExperience from "./FormComponents/FormExperience";
+
+
+
+export default function FormEditor({ formField, setFormField }: EditorProps) {
     return (
 
-        
+
 
         <>
-            <div className="flex-1 h-screen flex flex-col items-center p-5 bg-amber-200 overflow-auto">
-                <input type="text" className="input m-5" placeholder="Nombre" onChange={e => setName(e.target.value)}/>
-
-                <input type="text" className="input" placeholder="Correo"/>
-                
-            </div>
+            <div className="flex-1 h-screen flex flex-col p-7 overflow-auto">
+                <FormHeader formField={formField} setFormField={setFormField}></FormHeader> 
+                <FormAboutMe formField={formField} setFormField={setFormField}></FormAboutMe>
+                <FormExperience formField={formField} setFormField={setFormField}></FormExperience>
+           </div>
         </>
     )
 }

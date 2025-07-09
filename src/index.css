@@ -1,5 +1,10 @@
 @import "tailwindcss";
 @plugin "daisyui";
+@source "../node_modules/flowbite-datepicker";
+
+@plugin "daisyui" {
+  themes: emerald --default, dark --prefersdark, cupcake;
+}
 
 .fade-in {
   opacity: 0;
